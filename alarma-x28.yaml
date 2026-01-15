@@ -3,8 +3,11 @@ esphome:
 
 external_components:
   - source:
-      type: local
-      path: components
+      type: git
+      url: https://github.com/tom-cor/esphome-x28-rewrite
+      ref: main
+    components: [x28]
+    refresh: 1d
 
 x28:
 

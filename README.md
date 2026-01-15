@@ -40,13 +40,17 @@ Este componente es un componente externo de ESPHome. Para usarlo, debes referenc
 ```yaml
 external_components:
   - source:
-      type: local
-      path: components
-    # O si usas GitHub:
-    # - source:
-    #     type: git
-    #     url: https://github.com/hjf/esphome-x28
-    #   components: [x28]
+      type: git
+      url: https://github.com/tom-cor/esphome-x28-rewrite
+      ref: main  # o especifica un tag/commit específico
+    components: [x28]
+    refresh: 1d  # actualiza el componente cada día
+
+# Para desarrollo local, usa en su lugar:
+# external_components:
+#   - source:
+#       type: local
+#       path: components
 
 x28:
 
