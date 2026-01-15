@@ -33,8 +33,44 @@ Para conectar a la alarma se necesita basicamente un level shifter y un driver.
 
 ## Como utilizar
 
-1. Ajustar codigo de activar/deasctivar alarma, ver funcion `void activar(bool activada)`,
-   alli estan los codigos de fábrica 1251/1254
+### Instalación
+
+Este componente es un componente externo de ESPHome. Para usarlo, debes referenciarlo en tu archivo YAML:
+
+```yaml
+external_components:
+  - source:
+      type: local
+      path: components
+    # O si usas GitHub:
+    # - source:
+    #     type: git
+    #     url: https://github.com/hjf/esphome-x28
+    #   components: [x28]
+
+x28:
+
+button:
+  - platform: x28
+    name: "Alarma Pánico"
+    id: panic_button
+
+switch:
+  - platform: x28
+    type: activada
+    name: "Alarma Activada"
+    id: x28_activada
+
+  - platform: x28
+    type: estoy
+    name: "Estoy"
+    id: x28_estoy
+```
+
+### Configuración
+
+1. Ajustar codigo de activar/desactivar alarma, ver función `void activar(bool activada)` 
+   en `components/x28/mpx_controller.cpp`, allí están los códigos de fábrica 1251/1254
 2. Programar el ESP32 con el yaml de ESPHome
-3. Agregar a HA
-4. Tambien se puede ver en la web en http://ip-del-nodo:80
+3. Agregar a Home Assistant
+4. También se puede ver en la web en http://ip-del-nodo:80
