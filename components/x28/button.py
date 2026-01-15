@@ -8,14 +8,9 @@ DEPENDENCIES = ["x28"]
 
 X28PanicButton = x28_ns.class_("X28PanicButton", button.Button, cg.Component)
 
-CONFIG_SCHEMA = button.BUTTON_SCHEMA.extend(
-    {
-        cv.GenerateID(): cv.declare_id(X28PanicButton),
-    }
-).extend(cv.COMPONENT_SCHEMA)
+CONFIG_SCHEMA = button.button_schema(X28PanicButton).extend(cv.COMPONENT_SCHEMA)
 
 
 async def to_code(config):
-    var = cg.new_Pvariable(config[CONF_ID])
+    var = await button.new_button(config)
     await cg.register_component(var, config)
-    await button.register_button(var, config)
